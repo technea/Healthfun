@@ -24,21 +24,48 @@ const MetricTabs = ({ result, activeTab, setActiveTab }) => {
         <div style={{ marginBottom: 14 }}>
             {/* Mini score overview */}
             <div style={{
-                display: "grid", gridTemplateColumns: "repeat(5,1fr)", gap: 6, marginBottom: 14, padding: "14px",
-                border: "1px solid rgba(255,255,255,0.06)", borderRadius: 16, background: "rgba(255,255,255,0.01)"
+                display: "grid",
+                gridTemplateColumns: "repeat(auto-fit, minmax(65px, 1fr))",
+                gap: 8,
+                marginBottom: 14,
+                padding: "16px",
+                border: "1px solid rgba(255,255,255,0.06)",
+                borderRadius: 20,
+                background: "rgba(255,255,255,0.01)"
             }}>
                 {miniScores.map(([icon, lbl, id, sc]) => {
                     const cc = getScoreColor(sc || 50);
+                    const isActive = activeTab === id;
                     return (
                         <div
                             key={lbl}
                             onClick={() => setActiveTab(id)}
-                            style={{ background: cc.bg, border: `1px solid ${cc.border}`, borderRadius: 10, padding: "8px 4px", textAlign: "center", cursor: "pointer", transition: "all 0.2s" }}
-                            className="mc"
+                            style={{
+                                background: isActive ? cc.bg : "rgba(255,255,255,0.02)",
+                                border: `1px solid ${isActive ? cc.border : "rgba(255,255,255,0.05)"}`,
+                                borderRadius: 14,
+                                padding: "10px 4px",
+                                textAlign: "center",
+                                cursor: "pointer",
+                                transition: "all 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
+                                transform: isActive ? "scale(1.02)" : "scale(1)",
+                                boxShadow: isActive ? `0 4px 12px ${cc.border}20` : "none"
+                            }}
                         >
-                            <div style={{ fontSize: 22 }}>{icon}</div>
-                            <div style={{ fontSize: 13, color: cc.text, fontFamily: "'DM Mono',monospace", fontWeight: 800, marginTop: 4 }}>{sc}</div>
-                            <div style={{ fontSize: 11, color: "#94a3b8", marginTop: 2, fontWeight: 500 }}>{lbl}</div>
+                            <div style={{ fontSize: 24, marginBottom: 4 }}>{icon}</div>
+                            <div style={{ fontSize: 13, color: isActive ? cc.text : "#e2e8f0", fontFamily: "'DM Mono',monospace", fontWeight: 800 }}>
+                                {sc !== undefined ? sc : "--"}
+                            </div>
+                            <div style={{
+                                fontSize: 10,
+                                color: isActive ? cc.text : "#94a3b8",
+                                marginTop: 2,
+                                fontWeight: isActive ? 700 : 500,
+                                textTransform: "uppercase",
+                                letterSpacing: "0.5px"
+                            }}>
+                                {lbl}
+                            </div>
                         </div>
                     );
                 })}
